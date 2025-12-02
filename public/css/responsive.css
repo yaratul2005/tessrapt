@@ -1,0 +1,633 @@
+/* ============================================
+   Chatopia - Responsive Design
+   ============================================ */
+
+/* Tablet Devices (768px - 1023px) */
+@media (max-width: 1023px) {
+    .chat-right-panel {
+        width: 250px;
+    }
+
+    .message-bubble {
+        max-width: 75%;
+    }
+
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    h4 { font-size: 1.1rem; }
+    h5 { font-size: 1rem; }
+
+    .auth-card {
+        padding: var(--spacing-xl);
+        max-width: 350px;
+    }
+
+    .chat-header {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .header-center {
+        margin: var(--spacing-md) 0;
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    .room-info h2 {
+        font-size: 1rem;
+    }
+
+    .header-right {
+        gap: var(--spacing-md);
+    }
+}
+
+/* Small Tablets & Large Mobile (480px - 767px) */
+@media (max-width: 767px) {
+    :root {
+        --spacing-xs: 0.2rem;
+        --spacing-sm: 0.4rem;
+        --spacing-md: 0.8rem;
+        --spacing-lg: 1.2rem;
+        --spacing-xl: 1.6rem;
+        --spacing-2xl: 2.4rem;
+    }
+
+    html, body {
+        font-size: 14px;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+    h4 { font-size: 1rem; }
+    h5 { font-size: 0.95rem; }
+
+    /* Authentication */
+    .container {
+        padding: var(--spacing-md);
+        min-height: auto;
+    }
+
+    .auth-card {
+        padding: var(--spacing-lg);
+        max-width: 100%;
+        border-radius: var(--radius-md);
+    }
+
+    .auth-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .auth-form {
+        gap: var(--spacing-md);
+    }
+
+    .form-group {
+        gap: var(--spacing-sm);
+    }
+
+    input, textarea, select {
+        padding: var(--spacing-md);
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: 0.95rem;
+    }
+
+    /* Chat Layout */
+    .chat-body {
+        flex-direction: column;
+    }
+
+    .chat-sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow-y: hidden;
+    }
+
+    .sidebar-section {
+        padding: var(--spacing-md);
+        border-bottom: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+    }
+
+    .sidebar-section:nth-child(even) {
+        border-right: none;
+    }
+
+    .sidebar-section h3 {
+        font-size: 0.8rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .rooms-list, .users-list {
+        gap: var(--spacing-sm);
+        max-height: 150px;
+        overflow-y: auto;
+    }
+
+    .room-item, .user-item {
+        padding: var(--spacing-sm);
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .chat-main {
+        flex: 1;
+    }
+
+    .chat-right-panel {
+        display: none;
+    }
+
+    .messages-container {
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .message {
+        gap: var(--spacing-sm);
+    }
+
+    .message-bubble {
+        max-width: 85%;
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.95rem;
+    }
+
+    .message-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+
+    .message-header {
+        font-size: 0.8rem;
+        gap: var(--spacing-sm);
+    }
+
+    .message-input-area {
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+
+    .message-input {
+        font-size: 16px; /* Prevents zoom */
+        min-height: 44px;
+    }
+
+    .message-input::-webkit-outer-spin-button,
+    .message-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Header */
+    .chat-header {
+        padding: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .room-info {
+        width: 100%;
+        text-align: center;
+        margin-top: var(--spacing-sm);
+        order: 3;
+    }
+
+    .room-info h2 {
+        font-size: 0.95rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .user-count {
+        font-size: 0.8rem;
+    }
+
+    .header-right {
+        margin-left: auto;
+        gap: var(--spacing-sm);
+    }
+
+    .btn-icon {
+        padding: var(--spacing-sm);
+        font-size: 1.2rem;
+    }
+
+    /* Modals */
+    .modal-content {
+        padding: var(--spacing-lg);
+        max-width: 90%;
+        width: 100%;
+        border-radius: var(--radius-md);
+    }
+
+    .modal-content h3 {
+        font-size: 1.1rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    /* Toast */
+    .toast-container {
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+        left: var(--spacing-md);
+    }
+
+    .toast {
+        width: 100%;
+        padding: var(--spacing-md);
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+        padding: var(--spacing-sm);
+    }
+
+    .typing-indicator span {
+        width: 6px;
+        height: 6px;
+    }
+
+    /* Close button */
+    .close {
+        right: var(--spacing-md);
+        top: var(--spacing-md);
+        font-size: 1.5rem;
+    }
+}
+
+/* Small Mobile (< 480px) */
+@media (max-width: 479px) {
+    :root {
+        --spacing-xs: 0.15rem;
+        --spacing-sm: 0.3rem;
+        --spacing-md: 0.6rem;
+        --spacing-lg: 1rem;
+        --spacing-xl: 1.4rem;
+        --spacing-2xl: 2rem;
+    }
+
+    html, body {
+        font-size: 13px;
+    }
+
+    h1 { font-size: 1.3rem; }
+    h2 { font-size: 1.1rem; }
+    h3 { font-size: 1rem; }
+    h4 { font-size: 0.95rem; }
+    h5 { font-size: 0.9rem; }
+
+    /* Authentication */
+    .auth-card {
+        padding: var(--spacing-lg);
+        max-width: 100%;
+    }
+
+    .auth-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .auth-header {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .auth-form {
+        gap: var(--spacing-md);
+    }
+
+    input, textarea, select {
+        padding: 12px var(--spacing-md);
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 10px var(--spacing-md);
+        font-size: 0.9rem;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    /* Chat Sidebar */
+    .chat-sidebar {
+        grid-template-columns: 1fr;
+        max-height: 150px;
+    }
+
+    .sidebar-section {
+        padding: var(--spacing-md);
+        border-right: none;
+    }
+
+    .sidebar-section h3 {
+        font-size: 0.75rem;
+    }
+
+    .rooms-list, .users-list {
+        max-height: 120px;
+    }
+
+    .room-item, .user-item {
+        padding: var(--spacing-sm);
+        font-size: 0.8rem;
+    }
+
+    /* Messages */
+    .messages-container {
+        padding: var(--spacing-md);
+    }
+
+    .message {
+        gap: var(--spacing-sm);
+    }
+
+    .message-bubble {
+        max-width: 90%;
+        padding: var(--spacing-sm);
+        font-size: 0.9rem;
+        border-radius: var(--radius-md);
+    }
+
+    .message-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+
+    .message-header {
+        font-size: 0.75rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    /* Message Input */
+    .message-input-area {
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm);
+    }
+
+    .message-input {
+        padding: 10px var(--spacing-md);
+        font-size: 14px;
+        min-height: 36px;
+    }
+
+    .btn-icon {
+        padding: var(--spacing-md);
+        font-size: 1rem;
+    }
+
+    /* Header */
+    .chat-header {
+        padding: var(--spacing-md);
+        gap: var(--spacing-md);
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .room-info {
+        width: 100%;
+        text-align: center;
+        order: 3;
+    }
+
+    .room-info h2 {
+        font-size: 0.9rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .user-count {
+        font-size: 0.75rem;
+    }
+
+    /* Modals */
+    .modal-content {
+        padding: var(--spacing-lg);
+        max-width: 95%;
+        border-radius: var(--radius-md);
+    }
+
+    .modal-content h3 {
+        font-size: 1rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 16px; /* Prevent iOS zoom */
+    }
+
+    /* Toast */
+    .toast-container {
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+        left: var(--spacing-md);
+    }
+
+    .toast {
+        padding: var(--spacing-md);
+        font-size: 0.85rem;
+    }
+
+    .spinner-circle {
+        width: 32px;
+        height: 32px;
+        border-width: 3px;
+    }
+}
+
+/* Landscape Orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+    .chat-sidebar {
+        max-height: 120px;
+    }
+
+    .rooms-list, .users-list {
+        max-height: 100px;
+        overflow-x: auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+
+    .room-item, .user-item {
+        flex-shrink: 0;
+        min-width: 120px;
+    }
+
+    .chat-header {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    h1 { font-size: 1.2rem; }
+}
+
+/* Orientation Handling */
+@media (orientation: portrait) {
+    .auth-card {
+        max-width: 100%;
+    }
+}
+
+@media (orientation: landscape) {
+    .container {
+        min-height: 100vh;
+    }
+
+    .auth-card {
+        max-width: 450px;
+    }
+}
+
+/* High DPI Displays */
+@media (min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .message-avatar {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Large Screens */
+@media (min-width: 1440px) {
+    :root {
+        --spacing-lg: 1.75rem;
+        --spacing-xl: 2.5rem;
+        --spacing-2xl: 3.5rem;
+    }
+
+    .chat-sidebar {
+        width: 300px;
+    }
+
+    .chat-right-panel {
+        width: 350px;
+    }
+
+    .message-bubble {
+        max-width: 50%;
+    }
+
+    .auth-card {
+        max-width: 450px;
+    }
+
+    .modal-content {
+        max-width: 600px;
+    }
+}
+
+/* Ultra-Large Screens */
+@media (min-width: 1920px) {
+    :root {
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+        --spacing-2xl: 4rem;
+    }
+
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.75rem; }
+    h4 { font-size: 1.5rem; }
+
+    .auth-card {
+        max-width: 500px;
+    }
+
+    .modal-content {
+        max-width: 700px;
+    }
+
+    .message-bubble {
+        max-width: 45%;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .chat-header,
+    .chat-sidebar,
+    .message-input-area,
+    .btn-icon,
+    .toast-container,
+    .modal {
+        display: none !important;
+    }
+
+    .messages-container {
+        background: white;
+        color: black;
+    }
+
+    .message-bubble {
+        page-break-inside: avoid;
+        border: 1px solid black;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .room-item:active,
+    .user-item:active {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    input, textarea {
+        font-size: 16px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* Dark Color Scheme Preference */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: var(--dark-bg);
+        --text-color: var(--dark-text);
+        --border-color: var(--dark-border);
+    }
+}
+
+/* Light Color Scheme Preference */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg-color: #ffffff;
+        --text-color: #212529;
+        --border-color: #dee2e6;
+    }
+}

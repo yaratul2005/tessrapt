@@ -1,0 +1,43 @@
+# Composer
+/vendor/
+composer.lock
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Configuration files with sensitive data
+/config/database.php
+/config/.env.local
+
+# Logs
+/storage/logs/*.log
+
+# Cache
+/storage/cache/*
+!.gitkeep
+
+# Environment files
+.env
+.env.local
+
+# Node modules (for frontend assets if using npm)
+/node_modules/
+/public/dist/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*.backup
+
+# Database backups
+*.sql
+!schema.sql

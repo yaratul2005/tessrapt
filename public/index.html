@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chatopia - Real-time social networking platform">
+    <title>Chatopia - Connect with Strangers</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Authentication Section -->
+        <div id="auth-section" class="container">
+            <!-- Anonymous Login Form -->
+            <div id="anonymous-login" class="auth-card">
+                <div class="auth-header">
+                    <h1>Chatopia</h1>
+                    <p>Connect with people around the world</p>
+                </div>
+                
+                <form class="auth-form" id="anon-login-form">
+                    <div class="form-group">
+                        <label for="anon-username">Username</label>
+                        <input type="text" id="anon-username" name="username" 
+                               placeholder="Choose a username" 
+                               minlength="3" maxlength="50" required>
+                        <small>3-50 characters</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="anon-age">Age</label>
+                        <input type="number" id="anon-age" name="age" 
+                               placeholder="Enter your age" 
+                               min="13" max="120" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Start Chatting
+                    </button>
+                </form>
+                
+                <div class="auth-divider">or</div>
+                
+                <button id="switch-to-register" class="btn btn-secondary btn-block">
+                    Create Account
+                </button>
+            </div>
+            
+            <!-- Registration Form -->
+            <div id="register-form" class="auth-card hidden">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Join our community</p>
+                </div>
+                
+                <form class="auth-form" id="register-form-element">
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" name="email" 
+                               placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" name="username" 
+                               placeholder="Choose a username" 
+                               minlength="3" maxlength="50" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" name="password" 
+                               placeholder="At least 8 characters" required>
+                        <small>Must contain uppercase, lowercase, number, and special character</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password-confirm">Confirm Password</label>
+                        <input type="password" id="reg-password-confirm" name="password_confirm" 
+                               placeholder="Confirm password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-age">Age</label>
+                        <input type="number" id="reg-age" name="age" 
+                               placeholder="Enter your age" 
+                               min="13" max="120" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Create Account
+                    </button>
+                </form>
+                
+                <button id="switch-to-login" class="btn btn-link btn-block">
+                    Back to Login
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-card hidden">
+                <div class="auth-header">
+                    <h2>Sign In</h2>
+                    <p>Welcome back</p>
+                </div>
+                
+                <form class="auth-form" id="login-form-element">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="email" 
+                               placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" 
+                               placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Sign In
+                    </button>
+                </form>
+                
+                <button id="switch-to-register-from-login" class="btn btn-link btn-block">
+                    Don't have an account? Create one
+                </button>
+            </div>
+        </div>
+        
+        <!-- Chat Section -->
+        <div id="chat-section" class="chat-container hidden">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <h1 class="logo">Chatopia</h1>
+                </div>
+                
+                <div class="header-center">
+                    <div class="room-info" id="room-info">
+                        <h2 id="room-name">Select a room</h2>
+                        <span class="user-count" id="user-count">0 online</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button id="theme-toggle" class="btn btn-icon" title="Toggle dark mode">
+                        🌙
+                    </button>
+                    <button id="profile-button" class="btn btn-icon" title="View profile">
+                        👤
+                    </button>
+                    <button id="logout-button" class="btn btn-icon" title="Logout">
+                        🚪
+                    </button>
+                </div>
+            </header>
+            
+            <div class="chat-body">
+                <!-- Sidebar -->
+                <aside class="chat-sidebar">
+                    <!-- Room List -->
+                    <div class="sidebar-section">
+                        <h3>Chat Rooms</h3>
+                        <button id="create-room-button" class="btn btn-sm btn-secondary btn-block">
+                            + New Room
+                        </button>
+                        <div id="rooms-list" class="rooms-list">
+                            <!-- Rooms will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Online Users -->
+                    <div class="sidebar-section">
+                        <h3>Online Users</h3>
+                        <div id="online-users-list" class="users-list">
+                            <!-- Online users will appear here -->
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Main Chat Area -->
+                <main class="chat-main">
+                    <!-- Messages -->
+                    <div id="messages-container" class="messages-container">
+                        <div class="messages-empty">
+                            Select a chat room to start messaging
+                        </div>
+                    </div>
+                    
+                    <!-- Typing Indicator -->
+                    <div id="typing-indicator" class="typing-indicator hidden">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    
+                    <!-- Message Input -->
+                    <div class="message-input-area">
+                        <textarea id="message-input" class="message-input" 
+                                  placeholder="Type a message..." 
+                                  rows="1"></textarea>
+                        <button id="send-button" class="btn btn-primary">
+                            Send
+                        </button>
+                    </div>
+                </main>
+                
+                <!-- Right Panel - Profile/Info -->
+                <aside class="chat-right-panel hidden" id="right-panel">
+                    <div class="panel-content">
+                        <!-- Profile info will load here -->
+                    </div>
+                </aside>
+            </div>
+        </div>
+        
+        <!-- Admin Panel (if user is admin) -->
+        <div id="admin-section" class="container hidden">
+            <!-- Admin dashboard will load here -->
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="create-room-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Room</h2>
+            <form id="create-room-form">
+                <div class="form-group">
+                    <label for="room-name">Room Name</label>
+                    <input type="text" id="room-name-input" name="name" 
+                           placeholder="Room name" required>
+                </div>
+                <div class="form-group">
+                    <label for="room-description">Description (optional)</label>
+                    <textarea id="room-description-input" name="description" 
+                              placeholder="Room description"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Create</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Report Modal -->
+    <div id="report-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Report User</h2>
+            <form id="report-form">
+                <div class="form-group">
+                    <label for="report-category">Category</label>
+                    <select id="report-category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="harassment">Harassment</option>
+                        <option value="spam">Spam</option>
+                        <option value="inappropriate">Inappropriate Content</option>
+                        <option value="abuse">Abuse</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="report-description">Description</label>
+                    <textarea id="report-description" name="description" 
+                              placeholder="Describe the issue" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Report</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="spinner hidden">
+        <div class="spinner-circle"></div>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- Scripts -->
+    <script src="/js/crypto.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/chat.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/websocket.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
